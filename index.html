@@ -218,6 +218,7 @@
 
 /* ===== план работ ===== */
 .amo-lp .k-hero{background:var(--lilac);padding:48px 0 40px}
+.amo-lp .k-hero.k-sla{background:var(--green)}
 .amo-lp .k-hero .k{font-size:15px;color:var(--ink2);margin-bottom:14px}
 .amo-lp .k-hero h1{font-size:clamp(32px,4.6vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.02em;max-width:18ch}
 .amo-lp .k-hero .lead{font-size:clamp(17px,1.8vw,19px);max-width:62ch;margin-top:18px}
@@ -328,6 +329,7 @@
   <nav class="tabs" aria-label="Вкладки"><div class="w" role="tablist">
     <button type="button" class="tab" role="tab" id="amoTabBtn1" aria-controls="amoTab1" aria-selected="true" data-tab="1">Пожелания и решения</button>
     <button type="button" class="tab" role="tab" id="amoTabBtn2" aria-controls="amoTab2" aria-selected="false" data-tab="2">План работ <small id="amoTabK">блок 1</small></button>
+    <button type="button" class="tab" role="tab" id="amoTabBtn3" aria-controls="amoTab3" aria-selected="false" data-tab="3">План · SLA <small id="amoTabK3">блок 3</small></button>
   </div></nav>
 
   <div id="amoTab1" role="tabpanel" aria-labelledby="amoTabBtn1">
@@ -393,6 +395,25 @@
     <div class="w k-body">
       <main id="kMain"></main>
       <aside class="k-side" id="kSide"></aside>
+    </div>
+  </div>
+
+  <div id="amoTab3" role="tabpanel" aria-labelledby="amoTabBtn3" hidden>
+    <header class="k-hero k-sla"><div class="w">
+      <p class="k">План работ · делаем блоками, по одному за раз</p>
+      <h1 id="kTitle3"></h1>
+      <p class="lead" id="kLead3"></p>
+      <div class="blocks" id="kBlocks3"></div>
+      <div class="k-sum" id="kSum3"></div>
+      <p class="sync" id="kSync3"></p>
+    </div></header>
+    <div class="k-tools"><div class="w">
+      <div class="grp" id="kFOwner3" role="toolbar" aria-label="Ответственный"><span class="t">Кто:</span></div>
+      <div class="grp" id="kFSt3" role="toolbar" aria-label="Статус"><span class="t">Показать:</span></div>
+    </div></div>
+    <div class="w k-body">
+      <main id="kMain3"></main>
+      <aside class="k-side" id="kSide3"></aside>
     </div>
   </div>
 </div>
@@ -1001,11 +1022,110 @@ var K1={
 };
 
 
+var K3={
+  title:"Блок 3. Общий SLA",
+  lead:"Разобрали на встрече 4 декабря. «SLA по новым заявкам» становится общим SLA: сюда переезжают автозадачи при бездействии, SLA после активации, welcome-встречи и правило про выходные. Inbound и outbound разделяем — у них разные задачи и разные сроки. Опора — карты процессов в Sensei: выгружаем, комментируем, правим. Сроки на встрече не назначали — поставьте дату у задачи, когда возьмёте её в работу.",
+  blocks:["1 · Карточка компании","2 · Когда и какие данные заполняем","3 · SLA","4 · Предотток и причины отказа","5 · Скрипты и шаблоны","6 · Аналитика"],
+  rules:[
+    "Один SLA на все этапы, но отдельные цепочки задач для inbound и outbound.",
+    "Каждую задачу проверяем по карте процесса в Sensei, а не по памяти: что ставится, на какой срок, при каком условии.",
+    "Пункт с вопросом «Реализовано?» закрываем только после проверки на живой сделке.",
+    "Новые задачи не добавляем в текущий блок — предлагаем во «Входящие», раскидываем по блокам на встрече.",
+    "Закрыли блок — созваниваемся и берём следующий."
+  ],
+  tasks:[
+    {id:"k3-1",pr:1,title:"Разделить SLA на inbound и outbound",owner:"Марина",
+     subs:[
+      {id:"k3-1.1",t:"Выгрузить карты процессов Sensei по воронкам inbound и outbound",who:"Марина"},
+      {id:"k3-1.2",t:"Накинуть комментарии к картам: какие задачи и сроки нужны на каждом этапе",who:"Наталья, Екатерина"},
+      {id:"k3-1.3",t:"Свести в одну таблицу этапов: задача, срок, условие, что дальше — отдельно для inbound и outbound",who:"Марина"},
+      {id:"k3-1.4",t:"Переименовать «SLA по новым заявкам» в «Общий SLA»",who:"Марина"}
+     ],
+     notes:[
+      "Для inbound и outbound разные задачи и разный SLA — одной цепочкой их не описать.",
+      "В общий SLA переносим: вторую автозадачу из «Автозадач при бездействии», «SLA после активации», задачи в выходные, согласование договора до регистрации."
+     ]},
+    {id:"k3-2",pr:1,title:"Inbound: первые две задачи по новой заявке",owner:"Марина",
+     subs:[
+      {id:"k3-2.1",t:"Проверить: при создании сделки ставится задача «Взять в работу» на 30 минут, просрочка — уведомление",who:"Марина"},
+      {id:"k3-2.2",t:"Проверить цепочку первого касания: следующая задача ставится после закрытия предыдущей с результатом",who:"Марина"}
+     ],
+     notes:[
+      "?В документе стоит «Реализовано?» — проверить на живой сделке и отметить.",
+      "Отдельную задачу «После контакта» для inbound убрали.",
+      "Поле «что именно отправил» не добавляем — решили убрать."
+     ]},
+    {id:"k3-3",pr:1,title:"Outbound: после выхода на ЛПР — встреча или переговоры",owner:"Марина",
+     subs:[
+      {id:"k3-3.1",t:"После выхода на ЛПР сделку обязательно переводят во «Встречу» или в «Переговоры»",who:"Марина"},
+      {id:"k3-3.2",t:"Прописать правило для менеджеров: клиент сразу запросил информацию — это уже переговоры",who:"Екатерина"}
+     ],
+     notes:[
+      "Задачу «Отправить материалы» для outbound не ставим: отправлять пока нечего.",
+      "Задача «Зафиксировать данные» — лишняя, убрали."
+     ]},
+    {id:"k3-4",pr:1,title:"Outbound: сроки по этапам и подсветка зависших сделок",owner:"Марина",
+     subs:[
+      {id:"k3-4.1",t:"Срок в холодной базе — проверено, ок",done:true},
+      {id:"k3-4.2",t:"Проверить, что создаются 3 задачи на выход на ЛПР",who:"Марина"},
+      {id:"k3-4.3",t:"Проверить задачи на этапе «Переговоры»",who:"Марина"},
+      {id:"k3-4.4",t:"Подсветка: переговоры дольше 5 рабочих дней, согласование КП — 10, согласование договора — 5",who:"Марина"},
+      {id:"k3-4.5",t:"Подсветка: активация дольше 2 дней, пополнение баланса — 10, оплата задачи — 10",who:"Марина"},
+      {id:"k3-4.6",t:"При подсветке менеджер пишет, почему сделка задержалась",who:"Марина"}
+     ],
+     notes:["Цель — видеть, где сделка стоит дольше нормы и почему, а не только что она стоит."]},
+    {id:"k3-5",pr:1,title:"Outbound: задачи по встрече",owner:"Марина",
+     subs:[
+      {id:"k3-5.1",t:"Задача «Встреча» ставится к полю «Дата встречи», а не к дате перехода",who:"Марина"},
+      {id:"k3-5.2",t:"«Отправить КП» — через 2 часа после встречи",who:"Марина"},
+      {id:"k3-5.3",t:"Согласование КП: первая задача на 3 дня, если срок не задан вручную — проверено, ок",done:true}
+     ],
+     notes:[]},
+    {id:"k3-6",pr:2,title:"Больше 3 дней без активности",owner:"Наталья",
+     subs:[
+      {id:"k3-6.1",t:"Посмотреть сроки: где 3 дня без активности подходят, а где нужен другой срок",who:"Наталья"},
+      {id:"k3-6.2",t:"Перенести вторую автозадачу из «Автозадач при бездействии» в SLA",who:"Марина"},
+      {id:"k3-6.3",t:"Первую автозадачу из «Автозадач при бездействии» убрать",who:"Марина"}
+     ],
+     notes:[
+      "Блок «Автозадачи при бездействии» отдельно не нужен — всё прописано в SLA.",
+      "?Автоперевод — уточнить, о чём он. Похоже, тоже лишний."
+     ]},
+    {id:"k3-7",pr:2,title:"Задачи не ставятся на выходные и праздники",owner:"Марина",
+     subs:[
+      {id:"k3-7.1",t:"Автозадачи переносить на ближайший рабочий день",who:"Марина"}
+     ],
+     notes:["Перенесли сюда из «Решаем вместе». Марина уже делает."]},
+    {id:"k3-8",pr:2,title:"«Активация» не должна требовать ID",owner:"Марина",
+     subs:[
+      {id:"k3-8.1",t:"Убрать обязательность ID при переводе в этап «Активация»",who:"Марина"}
+     ],
+     notes:["Согласовывать договор до регистрации можно — проблемы в этом нет. Мешает только требование ID на входе в «Активацию»."]},
+    {id:"k3-9",pr:2,title:"SLA после активации: отсутствие пополнения",owner:"Марина",
+     subs:[
+      {id:"k3-9.1",t:"Проверить, реализован ли контроль отсутствия пополнения",who:"Марина"},
+      {id:"k3-9.2",t:"Разобраться, почему не сходятся активации и пополнения",who:"Марина"},
+      {id:"k3-9.3",t:"Решить, распространяется ли правило на обе воронки",who:"Наталья, Екатерина"}
+     ],
+     notes:["Отдельный блок «SLA после активации» не нужен — переносим в общий SLA."]},
+    {id:"k3-10",pr:3,title:"Регламент welcome-встречи и сопровождения клиента",owner:"Наталья",
+     subs:[
+      {id:"k3-10.1",t:"После активации — вводная встреча с полным рассказом, что и как делать",who:"Наталья, Екатерина"},
+      {id:"k3-10.2",t:"После оплаты первой задачи — встреча: что будет дальше",who:"Наталья, Екатерина"},
+      {id:"k3-10.3",t:"Раз в 2 недели — задача «Как дела?»",who:"Марина"},
+      {id:"k3-10.4",t:"Раз в месяц — обновить оборот и уточнить планы на рост",who:"Марина"},
+      {id:"k3-10.5",t:"Поле для пожеланий клиентов по доработкам сервиса",who:"Марина"}
+     ],
+     notes:["Сначала Наталья и Екатерина прописывают регламент, потом Марина настраивает задачи по нему."]},
+    {id:"k3-11",pr:3,title:"Статус «Пока не ответил»: нужен ли",owner:"Наталья",
+     subs:[
+      {id:"k3-11.1",t:"Решить, для кого статус и где он нужен",who:"Наталья, Екатерина"}
+     ],
+     notes:["Для outbound — лишний.","?Для inbound — решить, оставляем ли."]}
+  ]
+};
+
 var $=function(id){return document.getElementById(id)};
-var main=$("kMain"),side=$("kSide");
-var fOwner="all",fSt="open",openIds={};
-try{openIds=JSON.parse(localStorage.getItem("amo-k1-open")||"{}")}catch(e){}
-function saveOpen(){try{localStorage.setItem("amo-k1-open",JSON.stringify(openIds))}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 var MON=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
@@ -1015,12 +1135,18 @@ function plural(n,a,b,c){var x=n%10,y=n%100;return x===1&&y!==11?a:(x>=2&&x<=4&&
 function short(ts){var d=new Date(ts);if(isNaN(d))return "";function p(n){return(n<10?"0":"")+n}return p(d.getDate())+"."+p(d.getMonth()+1)+" в "+p(d.getHours())+":"+p(d.getMinutes())}
 function parseCh(list){var out=[];(list||[]).forEach(function(m){try{var o=JSON.parse(m.x);if(o&&o.id)out.push(Object.assign(o,{_a:m.a,_ts:m.ts}))}catch(e){}});return out}
 
+function Block(K,B){
+B.meta="__"+B.key+"meta__";B.tasks="__"+B.key+"tasks__";B.subs="__"+B.key+"subs__";B.openKey="amo-"+B.key+"-open";
+var main=$("kMain"+B.sfx),side=$("kSide"+B.sfx);
+var fOwner="all",fSt="open",openIds={};
+try{openIds=JSON.parse(localStorage.getItem(B.openKey)||"{}")}catch(e){}
+function saveOpen(){try{localStorage.setItem(B.openKey,JSON.stringify(openIds))}catch(e){}}
 /* собрать актуальную модель: данные + правки с сайта */
 function model(){
   var st=window.amoStore.get();
-  var meta={};parseCh(st.comments.__k1meta__).sort(function(a,b){return new Date(a._ts)-new Date(b._ts)}).forEach(function(m){meta[m.id]=Object.assign(meta[m.id]||{},m)});
-  var extraT=parseCh(st.comments.__k1tasks__),extraS=parseCh(st.comments.__k1subs__);
-  var tasks=K1.tasks.concat(extraT.map(function(t){return {id:t.id,pr:+t.pr||2,title:t.title,owner:t.owner,due:t.due,est:t.est,subs:(t.subs||[]).map(function(x,i){return {id:t.id+"."+(i+1),t:x}}),notes:t.blk?["Предложено для блока: "+t.blk]:[],user:t._a,uts:t._ts}}));
+  var meta={};parseCh(st.comments[B.meta]).sort(function(a,b){return new Date(a._ts)-new Date(b._ts)}).forEach(function(m){meta[m.id]=Object.assign(meta[m.id]||{},m)});
+  var extraT=parseCh(st.comments[B.tasks]),extraS=parseCh(st.comments[B.subs]);
+  var tasks=K.tasks.concat(extraT.map(function(t){return {id:t.id,pr:+t.pr||2,title:t.title,owner:t.owner,due:t.due,est:t.est,subs:(t.subs||[]).map(function(x,i){return {id:t.id+"."+(i+1),t:x}}),notes:t.blk?["Предложено для блока: "+t.blk]:[],user:t._a,uts:t._ts}}));
   return tasks.map(function(t){
     var m=meta[t.id]||{};
     var subs=(t.subs||[]).concat(extraS.filter(function(x){return x.parent===t.id}).map(function(x){return {id:x.id,t:x.t,user:x._a}}));
@@ -1070,20 +1196,20 @@ function render(){
   if(!window.amoStore)return;
   var ts=model(),t0=today();
   /* шапка */
-  $("kTitle").textContent=K1.title;$("kLead").textContent=K1.lead;
-  $("kBlocks").innerHTML='<span class="t">Блоки:</span>'+K1.blocks.map(function(b,i){return '<span class="blk '+(i===0?"on":"next")+'">'+esc(b)+'</span>'}).join("");
+  $("kTitle"+B.sfx).textContent=K.title;$("kLead"+B.sfx).textContent=K.lead;
+  $("kBlocks"+B.sfx).innerHTML='<span class="t">Блоки:</span>'+K.blocks.map(function(b,i){return '<span class="blk '+(i===B.on?"on":"next")+'">'+esc(b)+'</span>'}).join("");
   var subT=0,subD=0;ts.forEach(function(t){subT+=t.subs.length;subD+=t.subs.filter(function(x){return x.done}).length});
   var act=ts.filter(function(t){return t.pr<4}),doneT=act.filter(function(t){return t.s==="done"}).length;
   var late=act.filter(function(t){return dl(t).k==="late"}).length;
   var last=act.map(function(t){return parseD(t.due)}).filter(Boolean).sort(function(a,b){return b-a})[0];
   var wk=new Date(t0);wk.setDate(t0.getDate()+7);
   var week=act.filter(function(t){var d=parseD(t.due);return t.s!=="done"&&d&&d>=t0&&d<=wk}).length;
-  $("kSum").innerHTML=
+  $("kSum"+B.sfx).innerHTML=
     '<div class="k-card"><b>'+doneT+' из '+act.length+'</b><span>задач блока готово</span><div class="k-bar"><i style="width:'+(act.length?doneT/act.length*100:0)+'%"></i></div></div>'+
     '<div class="k-card"><b>'+subD+' из '+subT+'</b><span>подзадач отмечено</span><div class="k-bar"><i style="width:'+(subT?subD/subT*100:0)+'%"></i></div></div>'+
     '<div class="k-card"><b>'+week+'</b><span>'+plural(week,"задача","задачи","задач")+' со сроком в ближайшие 7 дней</span></div>'+
     '<div class="k-card'+(late?" warn":"")+'"><b>'+(late?late:(last?dayLbl(last):"—"))+'</b><span>'+(late?plural(late,"задача просрочена","задачи просрочены","задач просрочено"):"последний срок в блоке")+'</span></div>';
-  $("amoTabK").textContent=doneT+"/"+act.length;
+  $(B.badge).textContent=doneT+"/"+act.length;
   /* фильтры */
   /* список */
   /* человек печатает или выбирает — список не перерисовываем, чтобы не сбить ввод */
@@ -1095,13 +1221,13 @@ function render(){
     if(!g.length)return;
     html+='<section class="k-grp" data-pr="'+p+'"><h2><span class="pr pr'+p+'">'+PR[p][0]+'</span>'+PR[p][1]+'</h2>'+(p===4?'<p>Не входит в прогресс блока: блок закрываем без них.</p>':p===5?'<p>Сюда попадают задачи, предложенные с сайта. В прогресс блока не входят.</p>':'')+g.map(taskHTML).join("")+'</section>';
   });
-  html+='<div class="k-add" id="kAdd"><button type="button">+ Предложить новую задачу</button><form hidden>'+
+  html+='<div class="k-add" id="kAdd'+B.sfx+'"><button type="button">+ Предложить новую задачу</button><form hidden>'+
     '<label class="wide">Задача<input name="title" maxlength="200" required></label>'+
     '<label>Ответственный<select name="owner">'+OWNERS.map(function(o){return '<option>'+o+'</option>'}).join("")+'</select></label>'+
     '<input type="hidden" name="pr" value="5">'+
     '<label>Желаемый срок<input type="date" name="due"></label>'+
     '<label>Оценка<input name="est" maxlength="30" placeholder="например, 2 дня"></label>'+
-    '<label>Из какого блока<select name="blk"><option value="">Не знаю</option>'+K1.blocks.map(function(b){return '<option>'+esc(b)+'</option>'}).join("")+'</select></label>'+
+    '<label>Из какого блока<select name="blk"><option value="">Не знаю</option>'+K.blocks.map(function(b){return '<option>'+esc(b)+'</option>'}).join("")+'</select></label>'+
     '<label class="wide">Подзадачи — каждая с новой строки<textarea name="subs" rows="3" maxlength="900"></textarea></label>'+
     '<div class="act"><input name="a" class="cm-name k-name" maxlength="60" placeholder="Ваше имя" aria-label="Ваше имя" style="flex:1 1 180px;width:auto"><button type="submit" class="go">Добавить задачу</button><button type="button" class="add-cancel">Отмена</button><span class="err" role="status"></span></div></form></div>';
   main.innerHTML=html;
@@ -1124,7 +1250,7 @@ function paintSide(ts){
   side.innerHTML=
     '<div class="k-box"><h3>Ближайшие сроки</h3>'+(near.length?'<ul>'+near.map(function(t){var d=parseD(t.due),x=dl(t);return go(t,dayLbl(d)+" · "+esc(t.owner)+(x.k==="late"?" · <b style=\'color:#8A1C14\'>"+x.t+"</b>":""))}).join("")+'</ul>':'<p>Сроков пока нет — поставьте дату у задачи.</p>')+'</div>'+
     (wait.length?'<div class="k-box"><h3>Ждём от других</h3><ul>'+wait.map(function(t){return go(t,"ждём: "+esc(t.wait))}).join("")+'</ul></div>':'')+
-    '<div class="k-box rules"><h3>Как работаем</h3><ul>'+K1.rules.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul></div>';
+    '<div class="k-box rules"><h3>Как работаем</h3><ul>'+K.rules.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul></div>';
 }
 
 function chips(box,opts,get,set){
@@ -1136,12 +1262,12 @@ function chips(box,opts,get,set){
   });
 }
 var oo={all:"Все"};["Марина","Наталья","Екатерина","Кирилл"].forEach(function(o){oo[o]=o});
-chips("kFOwner",oo,function(){return fOwner},function(k){fOwner=k});
-chips("kFSt",{open:"Не готовые",all:"Все",wip:"В работе",late:"Просроченные",done:"Готовые"},function(){return fSt},function(k){fSt=k});
+chips("kFOwner"+B.sfx,oo,function(){return fOwner},function(k){fOwner=k});
+chips("kFSt"+B.sfx,{open:"Не готовые",all:"Все",wip:"В работе",late:"Просроченные",done:"Готовые"},function(){return fSt},function(k){fSt=k});
 
 /* ---------- действия ---------- */
 var S=function(){return window.amoStore.get()};
-function title(id){var t=model().filter(function(x){return x.id===id})[0];return t?"План · "+t.title.slice(0,150):"План"}
+function title(id){var t=model().filter(function(x){return x.id===id})[0];return t?B.lbl+" · "+t.title.slice(0,150):B.lbl}
 function name(scope){var i=scope.querySelector(".k-name");var v=i?i.value.trim():"";if(v)try{localStorage.setItem("amo-lp-name",v)}catch(e){};return v}
 function setStatus(id,s){
   var st=S().state,prev=st[id];
@@ -1149,8 +1275,8 @@ function setStatus(id,s){
 }
 function metaPost(id,patch,who){
   var c=S().comments,msg={a:who||"сайт",x:JSON.stringify(Object.assign({id:id},patch)),ts:new Date().toISOString()};
-  window.amoStore.send({type:"comment",id:"__k1meta__",a:msg.a,x:msg.x,title:title(id)+" — изменено"},
-    function(){(c.__k1meta__=c.__k1meta__||[]).push(msg)},function(){c.__k1meta__.splice(c.__k1meta__.indexOf(msg),1)});
+  window.amoStore.send({type:"comment",id:B.meta,a:msg.a,x:msg.x,title:title(id)+" — изменено"},
+    function(){(c[B.meta]=c[B.meta]||[]).push(msg)},function(){c[B.meta].splice(c[B.meta].indexOf(msg),1)});
 }
 main.addEventListener("click",function(e){
   var el=e.target,kt=el.closest(".kt"),id=kt&&kt.dataset.id;
@@ -1160,7 +1286,7 @@ main.addEventListener("click",function(e){
     var inp=kt.querySelector(".sub-add input"),v=inp.value.trim();if(!v){inp.focus();return}
     var c=S().comments,o={id:id+".u"+Date.now().toString(36),parent:id,t:v},msg={a:"сайт",x:JSON.stringify(o),ts:new Date().toISOString()};
     inp.value="";document.activeElement.blur();
-    window.amoStore.send({type:"comment",id:"__k1subs__",a:"сайт",x:msg.x,title:title(id)+" — подзадача"},function(){(c.__k1subs__=c.__k1subs__||[]).push(msg)},function(){c.__k1subs__.splice(c.__k1subs__.indexOf(msg),1)},"Подзадача добавлена");
+    window.amoStore.send({type:"comment",id:B.subs,a:"сайт",x:msg.x,title:title(id)+" — подзадача"},function(){(c[B.subs]=c[B.subs]||[]).push(msg)},function(){c[B.subs].splice(c[B.subs].indexOf(msg),1)},"Подзадача добавлена");
     return;
   }
   if(el.closest(".k-send")){
@@ -1171,8 +1297,8 @@ main.addEventListener("click",function(e){
     window.amoStore.send({type:"comment",id:id,a:a,x:x,title:title(id)},function(){(cm[id]=cm[id]||[]).push(m)},function(){cm[id].splice(cm[id].indexOf(m),1);ta.value=x},"Комментарий сохранён").then(function(){delete m.local;render()});
     return;
   }
-  var add=el.closest("#kAdd");
-  if(add&&el.matches("#kAdd>button")){add.querySelector("form").hidden=false;el.hidden=true;add.querySelector("input[name=title]").focus();return}
+  var add=el.closest(".k-add");
+  if(add&&el.matches(".k-add>button")){add.querySelector("form").hidden=false;el.hidden=true;add.querySelector("input[name=title]").focus();return}
   if(add&&el.closest(".add-cancel")){add.querySelector("form").hidden=true;add.querySelector(":scope>button").hidden=false;return}
 });
 main.addEventListener("keydown",function(e){
@@ -1194,35 +1320,43 @@ main.addEventListener("submit",function(e){
   var t=f.title.value.trim(),a=name(f);
   if(!t){err.textContent="Напишите, что за задача.";f.title.focus();return}
   if(!a){err.textContent="Укажите имя.";f.a.focus();return}
-  var o={id:"k1-u"+Date.now().toString(36),title:t,owner:f.owner.value,pr:+f.pr.value,due:f.due.value,est:f.est.value.trim(),blk:f.blk.value,subs:f.subs.value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};
+  var o={id:B.key+"-u"+Date.now().toString(36),title:t,owner:f.owner.value,pr:+f.pr.value,due:f.due.value,est:f.est.value.trim(),blk:f.blk.value,subs:f.subs.value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};
   var c=S().comments,msg={a:a,x:JSON.stringify(o),ts:new Date().toISOString()};
   if(document.activeElement)document.activeElement.blur();
-  window.amoStore.send({type:"comment",id:"__k1tasks__",a:a,x:msg.x,title:"План · новая задача: "+t.slice(0,120)},function(){(c.__k1tasks__=c.__k1tasks__||[]).push(msg)},function(){c.__k1tasks__.splice(c.__k1tasks__.indexOf(msg),1)},"Задача добавлена");
+  window.amoStore.send({type:"comment",id:B.tasks,a:a,x:msg.x,title:B.lbl+" · новая задача: "+t.slice(0,120)},function(){(c[B.tasks]=c[B.tasks]||[]).push(msg)},function(){c[B.tasks].splice(c[B.tasks].indexOf(msg),1)},"Задача добавлена");
 });
 side.addEventListener("click",function(e){
   var g=e.target.closest("[data-go]");if(!g)return;
   openIds[g.dataset.go]=1;saveOpen();fSt="all";fOwner="all";
-  document.querySelectorAll("#kFSt .chip,#kFOwner .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.k==="all"?"true":"false")});
+  document.querySelectorAll("#kFSt"+B.sfx+" .chip,#kFOwner"+B.sfx+" .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.k==="all"?"true":"false")});
   render();var a=main.querySelector('.kt[data-id="'+g.dataset.go+'"]');
   if(a){a.scrollIntoView({behavior:"smooth",block:"center"});a.classList.remove("flash");void a.offsetWidth;a.classList.add("flash")}
 });
 /* синхронизация в шапке — та же надпись, что на первой вкладке */
-var sy=$("amoSync");if(sy&&window.MutationObserver)new MutationObserver(function(){$("kSync").textContent=sy.textContent;$("kSync").className=sy.className}).observe(sy,{childList:true,characterData:true,subtree:true,attributes:true});
+var sy=$("amoSync");if(sy&&window.MutationObserver)new MutationObserver(function(){$("kSync"+B.sfx).textContent=sy.textContent;$("kSync"+B.sfx).className=sy.className}).observe(sy,{childList:true,characterData:true,subtree:true,attributes:true});
+
+function badge(){var a=model().filter(function(t){return t.pr<4});$(B.badge).textContent=a.filter(function(t){return t.s==="done"}).length+"/"+a.length}
+return {render:render,badge:badge,tab:B.tab};
+}
 
 /* ---------- вкладки ---------- */
+var BLOCKS=[Block(K1,{key:"k1",sfx:"",tab:2,on:0,badge:"amoTabK",lbl:"План"}),Block(K3,{key:"k3",sfx:"3",tab:3,on:2,badge:"amoTabK3",lbl:"План SLA"})];
+var HASH={1:"",2:"#plan",3:"#sla"},NT=3;
+function renderAll(){BLOCKS.forEach(function(b){if(!$("amoTab"+b.tab).hidden)b.render();else b.badge()})}
 function showTab(n,push){
-  [1,2].forEach(function(i){$("amoTab"+i).hidden=i!==n;$("amoTabBtn"+i).setAttribute("aria-selected",i===n?"true":"false");$("amoTabBtn"+i).tabIndex=i===n?0:-1});
+  if(!$("amoTab"+n))n=1;
+  for(var i=1;i<=NT;i++){$("amoTab"+i).hidden=i!==n;$("amoTabBtn"+i).setAttribute("aria-selected",i===n?"true":"false");$("amoTabBtn"+i).tabIndex=i===n?0:-1}
   try{localStorage.setItem("amo-tab",n)}catch(e){}
-  if(push)history.replaceState(null,"",n===2?"#plan":location.pathname+location.search);
-  if(n===2)render();
+  if(push)history.replaceState(null,"",HASH[n]||location.pathname+location.search);
+  renderAll();
 }
+function fromHash(h){for(var k in HASH)if(HASH[k]&&HASH[k]===h)return +k;return /^#amo-s/.test(h)?1:0}
 document.querySelector(".amo-lp .tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b){showTab(+b.dataset.tab,true);window.scrollTo(0,0)}});
-document.querySelector(".amo-lp .tabs").addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=document.activeElement.dataset.tab==="1"?2:1;showTab(n,true);$("amoTabBtn"+n).focus()}});
-window.amoK1={render:function(){if(!$("amoTab2").hidden)render();else{var ts=model(),a=ts.filter(function(t){return t.pr<4});$("amoTabK").textContent=a.filter(function(t){return t.s==="done"}).length+"/"+a.length}}};
-var h=location.hash,saved="1";try{saved=localStorage.getItem("amo-tab")||"1"}catch(e){}
-showTab(h==="#plan"?2:(/^#amo-s/.test(h)?1:+saved),false);
-window.addEventListener("hashchange",function(){if(location.hash==="#plan")showTab(2,false);else if(/^#amo-s/.test(location.hash))showTab(1,false)});
-window.amoK1.render();
+document.querySelector(".amo-lp .tabs").addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var c=+document.activeElement.dataset.tab||1,n=e.key==="ArrowRight"?(c%NT)+1:((c+NT-2)%NT)+1;showTab(n,true);$("amoTabBtn"+n).focus()}});
+window.amoK1={render:renderAll};
+var saved="1";try{saved=localStorage.getItem("amo-tab")||"1"}catch(e){}
+showTab(fromHash(location.hash)||+saved||1,false);
+window.addEventListener("hashchange",function(){var n=fromHash(location.hash);if(n)showTab(n,false)});
 })();
 </script>
 
